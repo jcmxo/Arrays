@@ -1,0 +1,31 @@
+Quiero que crees un pequeño proyecto en JavaScript que implemente operaciones de conjuntos sobre arrays de enteros:
+
+Operaciones requeridas:
+
+unionAll(a, b) → devuelve un array con todos los elementos de a y b (incluyendo duplicados).
+
+intersection(a, b) → devuelve un array con los elementos comunes.
+
+differenceAminusB(a, b) → devuelve los elementos que están en a pero no en b.
+
+differenceBminusA(a, b) → devuelve los elementos que están en b pero no en a.
+
+Estructura del proyecto:
+
+src/arrays.js → implementación de las funciones.
+
+src/main.js → un main que pruebe cada función con arrays de ejemplo y muestre los resultados por consola.
+
+tests/arrays.test.js → pruebas unitarias (usa Jest).
+
+package.json → configuración mínima con scripts start y test.
+
+README.md → explicación breve de cómo instalar dependencias, ejecutar el main y correr los tests.
+
+Requisitos adicionales:
+
+Usar sintaxis moderna de ES6 (arrow functions, const/let).
+
+Asegúrate de que las pruebas incluyan casos básicos (arrays con intersección, arrays vacíos, etc.).
+
+main.js debe imprimir claramente qué operación se está ejecutando y el resultado.

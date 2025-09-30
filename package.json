@@ -1,0 +1,21 @@
+{
+  "name": "arrays-set-operations",
+  "version": "1.0.0",
+  "description": "JavaScript implementation of set operations on integer arrays",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": ["arrays", "sets", "operations", "javascript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}
