@@ -1,4 +1,4 @@
-const { unionAll, intersection, differenceAminusB, differenceBminusA } = require('../src/arrays');
+const { unionAll, intersection, differenceAminusB, differenceBminusA, everySatisfy } = require('../src/arrays');
 
 describe('Operaciones de conjuntos sobre arrays de enteros', () => {
     
@@ -163,6 +163,41 @@ describe('Operaciones de conjuntos sobre arrays de enteros', () => {
             expect(intersection(a, b)).toEqual([5]);
             expect(differenceAminusB(a, b)).toEqual([5, 5]);
             expect(differenceBminusA(a, b)).toEqual([6]);
+        });
+    });
+
+    describe('everySatisfy', () => {
+        test('debe devolver true si todos los elementos cumplen la condición', () => {
+            const arr = [2, 4, 6, 8];
+            const result = everySatisfy(arr, n => n % 2 === 0);
+            expect(result).toBe(true);
+        });
+
+        test('debe devolver false si algún elemento no cumple la condición', () => {
+            const arr = [2, 3, 6, 8];
+            const result = everySatisfy(arr, n => n % 2 === 0);
+            expect(result).toBe(false);
+        });
+
+        test('debe devolver true para array vacío (verdad vacía)', () => {
+            const arr = [];
+            const result = everySatisfy(arr, () => false);
+            expect(result).toBe(true);
+        });
+
+        test('pasa índice y array al predicado', () => {
+            const arr = [10, 20, 30];
+            const seen = [];
+            const result = everySatisfy(arr, (value, index, a) => {
+                seen.push([value, index, a === arr]);
+                return value % 10 === 0;
+            });
+            expect(result).toBe(true);
+            expect(seen).toEqual([
+                [10, 0, true],
+                [20, 1, true],
+                [30, 2, true]
+            ]);
         });
     });
 });

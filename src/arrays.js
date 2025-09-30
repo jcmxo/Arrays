@@ -100,9 +100,27 @@ const differenceBminusA = (a, b) => {
     return result;
 };
 
+/**
+ * Verifica si todos los elementos de un array cumplen una condición
+ * @template T
+ * @param {T[]} array - Array de elementos
+ * @param {(item: T, index: number, array: T[]) => boolean} predicate - Función condición a verificar
+ * @returns {boolean} true si todos los elementos cumplen la condición; false en caso contrario
+ */
+const everySatisfy = (array, predicate) => {
+    // Vacío debe devolver true por verdad vacía
+    for (let i = 0; i < array.length; i++) {
+        if (!predicate(array[i], i, array)) {
+            return false;
+        }
+    }
+    return true;
+};
+
 module.exports = {
     unionAll,
     intersection,
     differenceAminusB,
-    differenceBminusA
+    differenceBminusA,
+    everySatisfy
 };

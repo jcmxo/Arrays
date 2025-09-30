@@ -8,6 +8,7 @@ Un proyecto en JavaScript que implementa operaciones de conjuntos sobre arrays d
 - **intersection(a, b)** → Devuelve un array con los elementos comunes entre a y b
 - **differenceAminusB(a, b)** → Devuelve los elementos que están en a pero no en b
 - **differenceBminusA(a, b)** → Devuelve los elementos que están en b pero no en a
+ - **everySatisfy(array, predicate)** → Devuelve `true` si todos los elementos cumplen una condición
 
 ## 🚀 Instalación
 
@@ -51,7 +52,7 @@ npm run test:watch
 ## 🧪 Ejemplos de Uso
 
 ```javascript
-const { unionAll, intersection, differenceAminusB, differenceBminusA } = require('./src/arrays');
+const { unionAll, intersection, differenceAminusB, differenceBminusA, everySatisfy } = require('./src/arrays');
 
 const array1 = [1, 2, 3, 4, 5];
 const array2 = [4, 5, 6, 7, 8];
@@ -67,6 +68,11 @@ console.log(differenceAminusB(array1, array2)); // [1, 2, 3]
 
 // Diferencia B - A
 console.log(differenceBminusA(array1, array2)); // [6, 7, 8]
+
+// Comprobar si todos los elementos cumplen una condición
+console.log(everySatisfy([2, 4, 6, 8], n => n % 2 === 0)); // true
+console.log(everySatisfy([2, 3, 6, 8], n => n % 2 === 0)); // false
+console.log(everySatisfy([], () => false)); // true (verdad vacía)
 ```
 
 ## ✅ Casos de Prueba Incluidos

@@ -1,4 +1,4 @@
-const { unionAll, intersection, differenceAminusB, differenceBminusA } = require('./arrays');
+const { unionAll, intersection, differenceAminusB, differenceBminusA, everySatisfy } = require('./arrays');
 
 /**
  * Función auxiliar para mostrar arrays de forma legible
@@ -71,3 +71,10 @@ testOperation('Diferencia A - B - arrays idénticos', differenceAminusB, array1,
 
 console.log('\n✅ Todas las operaciones ejecutadas correctamente');
 console.log('\n💡 Para ejecutar las pruebas unitarias, usa: npm test');
+
+// Demostración de everySatisfy
+console.log('\n🔎 COMPROBACIONES CON everySatisfy');
+console.log('=================================');
+console.log('Todos pares [2,4,6,8]:', everySatisfy([2, 4, 6, 8], n => n % 2 === 0));
+console.log('Todos pares [2,3,6,8]:', everySatisfy([2, 3, 6, 8], n => n % 2 === 0));
+console.log('Array vacío devuelve true:', everySatisfy([], () => false));
